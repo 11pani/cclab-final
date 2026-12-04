@@ -16,7 +16,8 @@ sound and interaction. The earlier Living Archive design is not included.
 ## Current progress
 
 - Git and GitHub Desktop installed on Windows.
-- Local repository prepared; GitHub Desktop sign-in and remote publication pending.
+- GitHub Desktop signed in; local main branch synchronized with the private
+  repository at https://github.com/11pani/cclab-final.
 - Real OpenProcessing projects still need to be recovered.
 - No website or Canvas submission has been published.
 
