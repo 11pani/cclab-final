@@ -1,0 +1,59 @@
+PANI PLAY — 中文代码讲解 / 本地审阅版
+
+1. 网站怎么组织
+index.html 是首页骨架；style.css、pixel.css 和 metallic.css 负责布局、像素颗粒和首页紫红金属外框。catalog.js 用数组保存七个作品的名称、介绍、操作和编号。portfolio.js 根据点击的按键更换当前作品。
+projects/assignment-01.html 到 assignment-07.html 是七个独立详情页。sketches/ 中每件作品有自己的 index.html 和 mySketch.js；第七件还需要 xiao.png。vendor/ 保存原作使用的 p5.js 版本。
+每个作品通过本站的 iframe 独立运行，避免七份全局 setup()/draw() 互相覆盖。这不是 OpenProcessing 嵌入，代码和 p5.js 在本网站加载。第六件的博物馆图片仍来自外部网络。
+
+2. 首页怎么工作
+作品数组按照 Assignment 1–7 排序。select(i) 取得数组第 i 项，把 iframe.src 改为相应本地地址，同时更新标题、按键选中状态和详情页链接。数组从 0 开始，所以第一个作品的 i 是 0。
+前七个按键选择作品，第八个和 DICE 随机向前跳到另一个作品。CHANCE 越高，可能跳过的作品越多。它不修改原作里的随机参数。
+TONE 控制打开声音时确认音的音高；MOTION 控制预览 draw() 的目标帧率。用 millis() 计算时间的作品仍按真实时间推进，所以帧率不等于所有作品的速度。RESET 重新加载当前作品；PAUSE 停止 draw()，但不能暂停所有真实时间、声音包络或图片下载。
+声音默认关闭。bridge.js 管理原作的 AudioContext，接收同源父页面的 postMessage 指令。打开外框声音后，还可能需要点击原作自己的声音按钮。第一件是静态作品，不会因为 RESUME 变成动画。
+
+3. Assignment 1：Locating Place | Space
+可以这样讲：我把文字描述转换成画面，用矩形、椭圆和颜色叠出海面与天空。
+setup() 创建 800×600 画布，noLoop() 让 draw() 只执行一次。坐标原点在左上，x 向右，y 向下。push()/pop() 保存和恢复绘图状态，translate()/rotate() 改变局部坐标；混合模式让亮色叠加。
+要能指出：一个海面矩形在哪里；一个天空椭圆在哪里；删掉 noLoop() 后为何会不断重画同一张图。
+
+4. Assignment 2：Face Generator
+可以这样讲：我把脸宽、脸高、眼距和嘴型保存成变量，每次点击重新抽取一组比例。
+newFace() 使用 random() 生成参数；draw() 读取这些参数画脸。眼睛使用 map() 把鼠标位置映射成小范围位移，constrain() 限制眼睛不要跑出去。mousePressed() 换脸；keyPressed() 中 B 换背景，空格在三种嘴型间循环。
+要能解释：如果每帧都调用 newFace()，脸会不停变化，而不是等点击才变化。
+
+5. Assignment 3：ocean over moon
+可以这样讲：这个时钟用潮汐而不是数字表达时间。一次涨落是 20 秒。
+millis() 返回程序运行的毫秒数。clockTime 累计相邻帧的时间差，% cycleLength 把无限增加的时间折回一个周期；前 10 秒涨潮，后 10 秒退潮。map() 计算高度，lerpColor() 插值颜色，多层半透明波浪叠加深度。WEBGL 提供三维坐标和视角旋转。
+按住鼠标把累计时间乘以 6，空格切换 running。暂停时仍更新 lastMillis，避免恢复时突然把暂停时间全部加进去。
+
+6. Assignment 4：Exquisite Corpse
+可以这样讲：角色由三个人的部分组成。我把头、身体、下半身拆成函数，再组合到同一张画布。
+drawPinkyHead()、drawQBQUpperBody() 和 drawJellLowerBody() 各负责一部分。sin(frameCount*...) 周期性改变位置，产生漂浮。唱片角度每帧累加；按住鼠标增加得更快。局部 push()/pop() 防止一部分的旋转影响另一部分。
+署名：Marcel 的 Pinky 头，Isabella 的 QBQ 上身，Wendy 的 Jell 下身。不能把合作部分全部称为自己独立画的。
+
+7. Assignment 5：Bending wall illusion
+可以这样讲：图案的水平线实际是直的，但交错的黑白砖块让人觉得它们弯曲。
+两层 for 循环分别遍历行和列。奇偶行改变砖块偏移，颜色与相邻区域形成视觉错觉。mouseX/mouseY 映射到运动、音高或音量参数。点击切换迷幻颜色；M 静音。声音使用浏览器原生 AudioContext、oscillator 和 gain，不需要额外 p5.sound。
+原始 reflection 中有尚未填写的提示文字，没有把它当成已完成的个人反思发布。
+
+8. Assignment 6：MUseum
+可以这样讲：我把博物馆作品的标题、年代、文化和图片地址存进数组，再根据这些数据安排展厅位置。
+同一个索引 i 对应同一件作品的不同信息。arrange() 按 place、age、kind 改变目标位置；当前 frameX 向 targetSlot 靠近，让重排有过渡。图片按需加载，未下载完成时不直接绘制。观看者的位置影响画框位置；点击切换大图状态。
+图像来自 Cleveland Museum of Art Open Access（CC0），需要联网。原作注释中的灵感来源也保留。不要声称自己绘制了这些馆藏作品。
+
+9. Assignment 7：The Memory That Remained
+可以这样讲：我用 scene 变量控制故事阶段，让同一个 draw() 在不同阶段画不同场景。
+switch(scene) 选择市场、过渡、探索、重逢和结局。Player、Ghost、MemoryItem 是类，每个对象保存自己的位置和状态。WASD 改变玩家坐标，constrain() 限制边界；dist() 判断接近记忆物件。collected 防止同一个物件重复计数，found 记录已收集数量。
+preload() 先载入 xiao.png；playXiao() 用振荡器按时间排出六个音符。melodyBusy 防止连续点击叠出多段旋律。故事是虚构叙事。
+
+10. 照片怎么加
+可以导入 JPG、PNG、WebP 图片。把选定照片放进 assets/photos/，在相应详情页的 photo-slot 中使用 img：
+<img src="../assets/photos/process-01.jpg" alt="描述照片里实际展示的制作过程">
+CSS 可设置 max-width:100%; height:auto。src 是相对路径；alt 是图片无法显示或使用屏幕阅读器时的说明。照片不等于 p5 作品运行文件；照片可以展示草稿和过程，不能代替可运行作品。
+目前没有擅自放入照片。原作运行必需的 xiao.png 已保留。
+
+11. 课前练习与署名
+不要直接背自己还不理解的句子。每件作品打开 mySketch.js，找到本文提到的函数，试着改变一个数值并解释结果；用自己的话说明哪些部分是合作、参考或 AI 协助。
+本次网站的文件组织、隔离加载、外框控制及这份讲解由 Codex 协助完成；七份原始 mySketch.js 保持导出版本，没有据此认定原作没有 AI 协助。个人反思、About 文本和过程照片仍需要你确认。
+
+参考：p5.js 官方 https://p5js.org/reference/p5/noLoop/ 和 https://p5js.org/reference/p5/frameRate/

@@ -1,0 +1,64 @@
+{
+  "status": "integrated-local-review",
+  "account": "pani283",
+  "note": "Seven unique projects integrated locally with approval. Publication and process photos remain pending.",
+  "projects": [
+    {
+      "assignment": 1,
+      "id": 3006726,
+      "title": "Assignment 1",
+      "titleApproval": "pending",
+      "url": "https://openprocessing.org/@pani283/3006726",
+      "assignmentEvidence": "User explicitly labeled Assignment 1",
+      "backup": "../openprocessing-backup/sketch3006726.zip"
+    },
+    {
+      "assignment": 2,
+      "id": 3019079,
+      "title": "Face Generator",
+      "url": "https://openprocessing.org/@pani283/3019079",
+      "assignmentEvidence": "User label; assignment2_reflection.txt in original ZIP",
+      "backup": "../openprocessing-backup/sketch3019079.zip"
+    },
+    {
+      "assignment": 3,
+      "id": 3024029,
+      "title": "ocean over moon",
+      "url": "https://openprocessing.org/@pani283/3024029",
+      "assignmentEvidence": "User label; assignment3reflection.txt in original ZIP",
+      "backup": "../openprocessing-backup/sketch3024029.zip"
+    },
+    {
+      "assignment": 4,
+      "id": 3030688,
+      "title": "Exquisite Corpse",
+      "url": "https://openprocessing.org/@pani283/3030688",
+      "assignmentEvidence": "Original OpenProcessing title and assignment4reflection.txt in original ZIP",
+      "backup": "../openprocessing-backup/sketch3030688.zip"
+    },
+    {
+      "assignment": 5,
+      "id": 3034950,
+      "title": "Bending wall illusion",
+      "url": "https://openprocessing.org/@pani283/3034950",
+      "assignmentEvidence": "assignment5reflection111.txt in original ZIP",
+      "backup": "../openprocessing-backup/sketch3034950.zip"
+    },
+    {
+      "assignment": 6,
+      "id": 3042568,
+      "title": "MUseum",
+      "url": "https://openprocessing.org/@pani283/3042568",
+      "assignmentEvidence": "assignment6_reflection.txt in original ZIP",
+      "backup": "../openprocessing-backup/sketch3042568.zip"
+    },
+    {
+      "assignment": 7,
+      "id": 3055625,
+      "title": "The Memory That Remained",
+      "url": "https://openprocessing.org/@pani283/3055625",
+      "assignmentEvidence": "assignment7_reflection.txt and Assignment7 Completed Proposal.docx in original ZIP",
+      "backup": "../openprocessing-backup/sketch3055625.zip"
+    }
+  ]
+}

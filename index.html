@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PANI PLAY — a playable pixel synthesizer portfolio prototype."><title>PANI PLAY — Magenta Metal Study</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pixel.css"><link rel="stylesheet" href="metallic.css"><link rel="stylesheet" href="coursework.css"></head>
+<body class="metallic">
+<header class="page-header"><a class="wordmark" href="index.html">PANI<span>PLAY</span></a><p>ISABELLA PAN<br>CRITICAL COMPUTATION LAB / FALL 2026</p><span class="prototype">COURSEWORK / 01—07</span></header>
+<main>
+<div class="above"><p>A LITTLE MACHINE FOR HAPPY ACCIDENTS.</p><span>TURN. TOUCH. TRY SOMETHING.</span></div>
+<section class="machine" aria-label="Interactive synthesizer console">
+<i class="screw s1" aria-hidden="true"></i><i class="screw s2" aria-hidden="true"></i><i class="screw s3" aria-hidden="true"></i><i class="screw s4" aria-hidden="true"></i>
+<div class="machine-brand"><div><span class="model">PANI<span class="orange">/</span>PLAY</span><p>EXPERIMENTAL IMAGE & SOUND MACHINE</p></div><span class="serial">CC—26<br>PIXEL SERIES</span></div>
+<div class="panel">
+<aside class="patchbay"><h2>MOD MATRIX</h2><div class="matrix" aria-hidden="true"></div><p>PATCH ROUTING</p><div class="routing"><span>TOUCH</span><span>IMAGE</span><span>KEY</span><span>VOICE</span><span>DICE</span><span>CHANCE</span></div><div class="speaker" aria-hidden="true"></div></aside>
+<div class="display-module"><div class="display-top"><span><b class="live-light"></b> VISUAL ENGINE</span><span id="patch-label">ASSIGNMENT 01</span></div><div class="screen"><iframe id="project-view" title="Selected coursework" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="screen-corner">PANI OS v.01</div><div class="screen-bottom"><span id="screen-status">CLICK INSIDE TO INTERACT</span><span id="seed-label">01 / 07</span></div></div><div class="screen-caption"><span id="mode-title">LOCATING PLACE | SPACE</span><span>ORIGINAL COURSEWORK</span></div></div>
+<aside class="controls"><h2>MODULATION</h2><label class="knob-control"><span class="dial" style="--angle:-45deg"><i></i></span><span class="control-label">TONE <output id="tone-value">45</output></span><input id="tone" aria-label="Tone" type="range" min="0" max="100" value="45"></label><label class="knob-control"><span class="dial" style="--angle:-20deg"><i></i></span><span class="control-label">MOTION <output id="motion-value">40</output></span><input id="motion" aria-label="Motion speed" type="range" min="0" max="100" value="40"></label><label class="knob-control"><span class="dial orange-dial" style="--angle:-65deg"><i></i></span><span class="control-label">CHANCE <output id="chance-value">25</output></span><input id="chance" aria-label="Randomness" type="range" min="0" max="100" value="25"></label></aside>
+</div>
+<div class="transport"><div><button id="sound" class="sound-button" aria-pressed="false"><span class="power-icon">◉</span> SOUND OFF</button><button id="pause" aria-pressed="false">PAUSE</button></div><p id="message" role="status">Sound starts only when you switch it on.</p><div><button id="reset">RESET</button><button id="dice" class="dice"><span aria-hidden="true">⚄</span> DICE</button></div></div>
+<div class="keys-head"><span>TOUCH PLATES / SELECT A COURSE PROJECT</span><span>KEYBOARD: A S D F J K L ;</span></div><div id="keys" class="keys" role="group" aria-label="Visual patch selection"></div>
+<div class="machine-bottom"><span>CODE IS SOMETHING YOU CAN PLAY.</span><span>MONOCHROME / POLYPHONIC</span></div>
+</section>
+<nav class="page-nav" aria-label="Portfolio pages"><a href="projects.html"><span>CARTRIDGES</span>Course projects</a><a href="about.html"><span>PLAYER PROFILE</span>About Isabella</a><a href="process.html"><span>SAVE FILE</span>Process & notes</a><a id="current-project" href="projects/assignment-01.html"><span>PREVIEW</span>Open selected project</a></nav>
+<p class="preview-note">Seven coursework projects · Local preview. <a href="pixel-home.html">Compare the previous pixel version</a></p>
+</main><footer><span>ISABELLA PAN / PANI PLAY</span><span>BUILT TO BE TOUCHED, NOT JUST LOOKED AT.</span><a href="https://github.com/11pani/cclab-final" target="_blank" rel="noopener">GITHUB</a></footer><script src="catalog.js"></script><script src="portfolio.js"></script>
+</body></html>

@@ -1,0 +1,20 @@
+(() => {
+  const projects=window.COURSEWORK,frame=document.querySelector('#project-view');
+  const keys=document.querySelector('#keys'),shortcuts=['a','s','d','f','j','k','l',';'];
+  let selected=0,muted=true,paused=false,ready=false;
+  function send(){frame.contentWindow?.postMessage({type:'pani-control',muted,paused,fps:12+Number(document.querySelector('#motion').value)*.48},location.origin);}
+  function select(i){selected=i;ready=false;paused=false;document.querySelector('#pause').textContent='PAUSE';document.querySelector('#pause').setAttribute('aria-pressed','false');const p=projects[i];frame.src=`sketches/${p.slug}/index.html`;frame.title=p.title;document.querySelector('#patch-label').textContent=`ASSIGNMENT 0${p.assignment}`;document.querySelector('#mode-title').textContent=p.title;document.querySelector('#seed-label').textContent=`0${p.assignment} / 07`;document.querySelector('#current-project').href=`projects/${p.slug}.html`;document.querySelector('#message').textContent=p.controls;[...keys.children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));document.querySelector('#screen-status').textContent='LOADING…';}
+  function random(){const chance=Number(document.querySelector('#chance').value)/100;const step=1+Math.floor(Math.random()*(1+Math.floor(chance*5)));select((selected+step)%projects.length);}
+  [...projects.map(p=>p.title),'RANDOM'].forEach((title,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',i===7?'Random project':`Assignment ${i+1}: ${title}`);b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><strong>${i===7?'?':String(i+1).padStart(2,'0')}</strong><small>${shortcuts[i].toUpperCase()}</small>`;b.onclick=()=>i===7?random():select(i);keys.append(b);});
+  document.querySelector('#dice').onclick=random;
+  document.querySelector('#reset').onclick=()=>select(selected);
+  document.querySelector('#pause').onclick=e=>{if(!ready)return;paused=!paused;e.currentTarget.textContent=paused?'RESUME':'PAUSE';e.currentTarget.setAttribute('aria-pressed',String(paused));send();};
+  let audio;
+  document.querySelector('#sound').onclick=e=>{muted=!muted;e.currentTarget.textContent=muted?'◉ SOUND OFF':'◉ SOUND ON';e.currentTarget.setAttribute('aria-pressed',String(!muted));if(!muted){audio??=new AudioContext();audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=180+Number(document.querySelector('#tone').value)*6;g.gain.setValueAtTime(.05,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.15);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.16);}send();};
+  const tips={tone:'Pitch of the sound-on confirmation tone.',motion:'Preview frame rate; timed sketches may keep their original clock speed.',chance:'Range of forward jumps when selecting a random project.'};
+  for(const id of ['tone','motion','chance']){const input=document.querySelector('#'+id);input.title=tips[id];input.parentElement.title=tips[id];input.oninput=()=>{document.querySelector('#'+id+'-value').value=input.value;input.parentElement.querySelector('.dial').style.setProperty('--angle',`${Number(input.value)*2.7-135}deg`);if(id==='motion')send();};}
+  window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;if(e.data?.type==='pani-ready'){ready=true;document.querySelector('#screen-status').textContent='CLICK INSIDE TO PLAY';send();}if(e.data?.type==='pani-error'){document.querySelector('#message').textContent='Artwork error: '+e.data.message;}});
+  window.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const i=shortcuts.indexOf(e.key.toLowerCase());if(i>=0){e.preventDefault();i===7?random():select(i);}});
+  for(const [i,b] of [...keys.children].entries()){b.className='plate';b.innerHTML=`<span class="key-number">${String(i+1).padStart(2,'0')}</span><span class="key-name">${i===7?'RANDOM':projects[i].title}</span><small>${shortcuts[i].toUpperCase()}</small>`;}
+  select(0);
+})();
