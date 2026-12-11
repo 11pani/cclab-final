@@ -57,11 +57,11 @@ window.COURSEWORK = [
   {
     "assignment": 6,
     "id": 3042568,
-    "title": "MUseum",
-    "description": "A walkable, dreaming museum that rearranges artworks by place, age and kind.",
-    "controls": "Use Left/Right or move near the edges to walk. Click artwork to inspect; Escape closes it. 1/2/3 change halls, T changes theme, F toggles fullscreen. Use its SOUND control for audio. Internet is needed for collection images.",
-    "code": "Parallel arrays hold collection metadata. arrange() maps objects to positions; lazy image loading and interpolated positions support navigation.",
-    "credits": "Collection images: Cleveland Museum of Art Open Access (CC0). Original sketch cites Staircase Waterway by はぅ君 and 靈 by Zaron Chen as inspirations.",
+    "title": "A Collection, Two Stories",
+    "description": "A data portrait of 80 museum objects, viewed in collection order or chronological order. Color groups and interactive labels reveal different readings of the same archive.",
+    "controls": "Press 1 for collection order or 2 for chronological order, or click the view buttons. Hover for metadata; click to keep a record selected; R clears it. No audio.",
+    "code": "Parallel arrays connect 80 records. A loop draws a grid; sorting an index array changes the order without separating metadata. lerp() animates the transition and dist() detects hovering.",
+    "credits": "Collection: Cleveland Museum of Art Open Access. Representative dates retained from the earlier dataset. Simplified revision developed with Codex assistance.",
     "photos": [],
     "slug": "assignment-06"
   },

@@ -1,0 +1,117 @@
+// Selected records retained from the earlier CMA collection.
+// Dates are representative values from that dataset, not newly verified exact dates.
+let titles = [
+  "Portrait", "On Morse Mountain, No. 6, Maine", "Poppy Filigree Table Lamp", "Globe Work Table (Globustisch)",
+  "Wheel-Lock from a Hunting Rifle", "L'Heure du silence", "Venus tells Aeneas and his friend Achates to go to Carthage", "The Triumph of the Church",
+  "Ta'khe", "Silk \"Sampot\" (Loin Cloth)", "Yellow-Glazed Bowl", "Sleeveless garment",
+  "Brisé Fan", "Jar", "Earring", "Lace Fragment",
+  "Fragment of Burial Clothing", "Tray with Pond Scene", "Tetradrachm: Head of Alexander III [The Great] (obverse); Athena (reverse)", "Langdale Pikes, Windermere",
+  "Hampstead Heath, Looking Toward Harrow", "Street Singer and Child", "Fishmarket", "A Miller's Carriage",
+  "Under the Flowers (Sous les Fleurs)", "The Resurrection of Christ", "Apocalypse: The Adoration of the Lamb—The Hymn of the Chosen", "Black and White Morion",
+  "Protocorinthian (Early Black-Figure) Aryballos (Oil Flask): Animals", "Pillow Cover", "Diana and Her Nymphs", "Earring",
+  "Linen Blouse", "Carved Wood Panel", "Hanging with niche design", "Sword",
+  "Turban ornament", "Sarong", "Jug", "Vase",
+  "Two Loom Widths Sewn Together", "Dish with Splashes of Green", "Reclining Nude with Cupid", "Menu Page (Angelus: Liqeur des Salésiens de Dom Bosco)",
+  "Upper Paneling from a Sacristy Armoire", "Eight Scenes of Cherry Blossom: Arashiyama", "Tenjin Traveling to China", "Noh Costume (Chōken)",
+  "Landscape with Fishermen", "Bridal Robe (Hwarot)", "Scarf", "Tripod Dish",
+  "Forehead Pendant with Sun God Surya in a Chariot with Attendants", "Study of a Tulip (Wit en root boode)", "Breton Landscape", "Beaufort House, Chelsea",
+  "Funeral Urn", "Fragment of a Border", "Dagger and Scabbard", "Headcloth (Yakan seputangan)",
+  "Sash", "Tschinki (Wheel-Lock Hunting Rifle)", "Parasol Handle", "Square",
+  "Triptych with Christ, the Virgin, and St. John the Evangelist", "Basket-Hilt Broadsword", "The Pipes of Pan", "Lace Pillow",
+  "Pieta", "Ring", "Portrait of the Artist and His Model", "Paris by Night (Paris La Nuit)",
+  "Illustration and Border Design for Kupfer-Bibel (Copper Bible)", "Halberd", "Flask or Sprinkler", "Mandala",
+  "Textile Hanging", "Gilded Dish with Flowers and Leaves", "Lampas with compressed undulating vines", "Box"
+];
+
+let cultures = [
+  "America", "America", "America, New York", "Austria, Vienna",
+  "Austria", "Belgium", "Belgium, 17th century", "Flanders",
+  "Cambodia", "Cambodia", "China, Jiangxi province, Jingdezhen kilns, Ming dynasty (1368–1644), Zhengde mark and reign (1505–21)", "China, Qing dynasty (1644-1911)",
+  "China, 19th century", "Colombia, 19th-20th century", "Cyprus", "Denmark",
+  "Egypt, Egypto-Arabic, c. 10th - 11th century", "Egypt, New Kingdom (1540–1069 BCE), Dynasty 18", "Egypt, Greco-Roman period (332 BCE–395 CE), reign of Ptolemy I (303–282 BCE),  minted at Alexandria", "Britain",
+  "England, 19th century", "England, 18th century", "France, 20th century", "France, 19th-20th century",
+  "France", "Germany", "Germany", "Germany, early 17th Century",
+  "Greek, Corinthian", "Greece, Cyclades Islands, Naxos, 18th-19th century", "Hungary", "Hungary",
+  "Hungary", "India", "India, late 18th - early 19th century", "Indonesia, Sulawesi (Celebes)",
+  "Java", "Indonesia, Java, North Coast, mid-19th century", "Iran", "Iran, Sasanian Empire (224–651 CE)",
+  "Iran, 19th - early 20th century", "Iraq, Basra, Abbasid period (750–1258)", "Italy", "Italy",
+  "Italy, Florence", "Japan, Shōwa period (1926–89)", "Japan, Momoyama period (1573–1615)", "Japan, Edo period (1615–1868)",
+  "Korea, Joseon dynasty (1392–1910)", "Korea, Joseon dynasty (1392–1910)", "Mexico, late 18th-19th century", "Mexico, Aztec, 14th-16th century",
+  "Nepal, Kathmandu Valley", "Netherlands", "Netherlands", "Netherlands",
+  "Peru, Chimú", "Peru, South Coast, Paracas, Late Period", "Philippines", "Philippines",
+  "Poland, 18th century", "Poland, Silesia, 17th century", "Russia, St. Petersburg", "Russia",
+  "Russia", "Scotland, Stirling(?), 18th century", "Spain", "Spain",
+  "Spain", "Sweden, 18th-19th century", "Sweden, late 19th Century", "Switzerland",
+  "Switzerland", "Switzerland", "Syria", "Tibet",
+  "Tibet", "Turkey, Iznik, Ottoman period (1299–1922)", "Turkey, Bursa", "Turkey, 19th century"
+];
+
+let years = [
+  1919, 1928, 1902, 1805,
+  1660, 1897, 1679, 1628,
+  1750, 1900, 1505, 1800,
+  1800, 1800, -499, 1600,
+  900, -1540, -306, 1895,
+  1816, 1761, 1902, 1890,
+  1888, 1600, 1496, 1595,
+  -645, 1700, 1853, 1700,
+  1900, 1700, 1790, 1850,
+  1800, 1840, 900, 224,
+  1800, 830, 1755, 1911,
+  1455, 1936, 1610, 1800,
+  1600, 1850, 1775, 1325,
+  1600, 1640, 1891, 1707,
+  1150, -300, 1850, 1900,
+  1700, 1630, 1886, 1700,
+  1800, 1735, 1865, 1800,
+  1500, 1700, 1899, 1903,
+  1725, 1600, 1200, 1700,
+  1900, 1580, 1600, 1800
+];
+
+let depts = [
+  "Prints", "Drawings", "Decorative Art and Design", "Decorative Art and Design",
+  "Medieval Art", "Prints", "Textiles", "European Painting and Sculpture",
+  "Indian and Southeast Asian Art", "Textiles", "Chinese Art", "Textiles",
+  "Decorative Art and Design", "Art of the Americas", "Greek and Roman Art", "Textiles",
+  "Textiles", "Egyptian and Ancient Near Eastern Art", "Greek and Roman Art", "Prints",
+  "Modern European Painting and Sculpture", "European Painting and Sculpture", "Modern European Painting and Sculpture", "Drawings",
+  "Prints", "European Painting and Sculpture", "Prints", "Medieval Art",
+  "Greek and Roman Art", "Textiles", "Modern European Painting and Sculpture", "Decorative Art and Design",
+  "Textiles", "Indian and Southeast Asian Art", "Textiles", "Oceania",
+  "Indian and Southeast Asian Art", "Textiles", "Islamic Art", "Egyptian and Ancient Near Eastern Art",
+  "Textiles", "Islamic Art", "Drawings", "Prints",
+  "Medieval Art", "Prints", "Japanese Art", "Textiles",
+  "Korean Art", "Textiles", "Textiles", "Art of the Americas",
+  "Indian and Southeast Asian Art", "Drawings", "Modern European Painting and Sculpture", "Prints",
+  "Art of the Americas", "Textiles", "Oceania", "Textiles",
+  "Textiles", "Medieval Art", "Decorative Art and Design", "Textiles",
+  "Modern European Painting and Sculpture", "Medieval Art", "Drawings", "Textiles",
+  "Medieval Art", "Decorative Art and Design", "Prints", "Prints",
+  "Drawings", "Medieval Art", "Islamic Art", "Indian and Southeast Asian Art",
+  "Textiles", "Islamic Art", "Textiles", "Decorative Art and Design"
+];
+
+let imageUrls = [
+  "https://openaccess-cdn.clevelandart.org/2018.1072/2018.1072_web.jpg", "https://openaccess-cdn.clevelandart.org/2020.135/2020.135_web.jpg", "https://openaccess-cdn.clevelandart.org/2018.275/2018.275_web.jpg", "https://openaccess-cdn.clevelandart.org/2020.199/2020.199_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1916.1546/1916.1546_web.jpg", "https://openaccess-cdn.clevelandart.org/2016.222/2016.222_web.jpg", "https://openaccess-cdn.clevelandart.org/1915.79.1/1915.79.1_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1037/1916.1037_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1918.365/1918.365_web.jpg", "https://openaccess-cdn.clevelandart.org/1925.117/1925.117_web.jpg", "https://openaccess-cdn.clevelandart.org/2020.180/2020.180_web.jpg", "https://openaccess-cdn.clevelandart.org/1915.410/1915.410_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1916.366/1916.366_web.jpg", "https://openaccess-cdn.clevelandart.org/1921.1522/1921.1522_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.131/1916.131_web.jpg", "https://openaccess-cdn.clevelandart.org/1920.1103/1920.1103_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1914.525/1914.525_web.jpg", "https://openaccess-cdn.clevelandart.org/1914.538/1914.538_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.994/1916.994_web.jpg", "https://openaccess-cdn.clevelandart.org/2016.96/2016.96_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1916.1027/1916.1027_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1030/1916.1030_web.jpg", "https://openaccess-cdn.clevelandart.org/2020.113/2020.113_web.jpg", "https://openaccess-cdn.clevelandart.org/2015.449/2015.449_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/2016.90/2016.90_web.jpg", "https://openaccess-cdn.clevelandart.org/2017.192/2017.192_web.jpg", "https://openaccess-cdn.clevelandart.org/2015.580/2015.580_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1080/1916.1080_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1915.532/1915.532_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1234/1916.1234_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1024/1916.1024_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.147/1916.147_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1918.568/1918.568_web.jpg", "https://openaccess-cdn.clevelandart.org/1917.1648/1917.1648_web.jpg", "https://openaccess-cdn.clevelandart.org/1915.667/1915.667_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1012/1916.1012_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1916.196/1916.196_web.jpg", "https://openaccess-cdn.clevelandart.org/1917.26/1917.26_web.jpg", "https://openaccess-cdn.clevelandart.org/1915.306/1915.306_web.jpg", "https://openaccess-cdn.clevelandart.org/1915.540/1915.540_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1915.656/1915.656_web.jpg", "https://openaccess-cdn.clevelandart.org/1915.304/1915.304_web.jpg", "https://openaccess-cdn.clevelandart.org/2019.257/2019.257_web.jpg", "https://openaccess-cdn.clevelandart.org/2016.149/2016.149_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1915.526/1915.526_web.jpg", "https://openaccess-cdn.clevelandart.org/2016.86/2016.86_web.jpg", "https://openaccess-cdn.clevelandart.org/2015.456/2015.456_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1/1916.1_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/2015.516/2015.516_web.jpg", "https://openaccess-cdn.clevelandart.org/1918.549/1918.549_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1280/1916.1280_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.911/1916.911_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1915.337/1915.337_web.jpg", "https://openaccess-cdn.clevelandart.org/2020.130/2020.130_web.jpg", "https://openaccess-cdn.clevelandart.org/2020.117/2020.117_web.jpg", "https://openaccess-cdn.clevelandart.org/2020.163/2020.163_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1916.909/1916.909_web.jpg", "https://openaccess-cdn.clevelandart.org/1921.1550/1921.1550_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1013/1916.1013_web.jpg", "https://openaccess-cdn.clevelandart.org/1917.746/1917.746_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1916.1281/1916.1281_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1782/1916.1782_web.jpg", "https://openaccess-cdn.clevelandart.org/2018.226/2018.226_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1418/1916.1418_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1918.404/1918.404_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.703/1916.703_web.jpg", "https://openaccess-cdn.clevelandart.org/2015.446/2015.446_web.jpg", "https://openaccess-cdn.clevelandart.org/1914.533/1914.533_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1915.3/1915.3_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.149/1916.149_web.jpg", "https://openaccess-cdn.clevelandart.org/1918.127/1918.127_web.jpg", "https://openaccess-cdn.clevelandart.org/2016.243/2016.243_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/2015.439/2015.439_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.1554/1916.1554_web.jpg", "https://openaccess-cdn.clevelandart.org/1919.235/1919.235_web.jpg", "https://openaccess-cdn.clevelandart.org/1915.316/1915.316_web.jpg",
+  "https://openaccess-cdn.clevelandart.org/1917.39/1917.39_web.jpg", "https://openaccess-cdn.clevelandart.org/1915.663/1915.663_web.jpg", "https://openaccess-cdn.clevelandart.org/1915.676/1915.676_web.jpg", "https://openaccess-cdn.clevelandart.org/1916.346/1916.346_web.jpg"
+];
+

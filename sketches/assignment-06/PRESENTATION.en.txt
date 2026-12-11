@@ -1,0 +1,47 @@
+Assignment 6: A Collection, Two Stories — step-by-step speaking notes
+
+This revision was made with Codex assistance. Do not describe it as independently coded. Test and explain each section before presenting.
+
+STEP 1 — DATA AND ARRAYS (data.js; setup)
+“I retained 80 records from my previous museum collection. The same index connects a title, culture, representative date and department.”
+Example: titles[0], cultures[0], years[0] and depts[0] describe the same object. Arrays start at zero. titles.length is the number of records. setup() creates a 600 by 600 canvas and initializes an index list and two position arrays.
+Try: locate record 0 in data.js. Explain why adding a title without its metadata would break that correspondence.
+
+STEP 2 — COLOR AS METADATA (groupOf; groupColor)
+“I use color to show three broad medium groups: textiles, prints and drawings, and other objects.”
+if checks a department. includes() tests whether a department name contains a word. return sends a value back to the caller. The groups simplify the original departments, so some distinctions are lost. These are visualization choices, not official CMA categories.
+Try: change one color in groupColor(). All objects in that group change together.
+
+STEP 3 — GRID AND LOOP (draw, STEP 4)
+“One loop draws one dot for every record. The remainder operator gives the column, and division followed by floor gives the row.”
+slot % 10 repeats 0 to 9. floor(slot / 10) increases after every ten slots. The formulas convert those row and column values into pixel positions. Every dot is the same size, so size does not imply importance or value.
+Try: calculate slot 13: column 3, row 1. targetX = 217, targetY = 196.
+
+STEP 4 — SIMPLE ANIMATION (draw, STEP 5)
+“Each frame, lerp moves each point 12 percent of its remaining distance toward its new location.”
+dotX and dotY belong to the object index, not the grid slot. This lets an object travel to its new slot when the order changes. The motion slows as it approaches its target.
+Try: change 0.12 to 0.04 in both lerp calls. The transition becomes slower. Restore it afterwards.
+
+STEP 5 — INTERACTION (hovered; selected)
+“dist measures the distance from the pointer to each dot. If it is below 15 pixels, I display that object’s metadata.”
+hovered resets to -1 each frame; -1 means no object. selected persists after clicking. The active record is the hovered object when present, otherwise the clicked selection. R clears the selection.
+Try: hover, click, then move away. The clicked record stays visible.
+
+STEP 6 — TWO NARRATIVES (changeMode)
+“I sort the index array instead of sorting each metadata array separately. This keeps each object’s information together.”
+Mode 1 sorts indexes numerically to restore the earlier collection order. It is not a geographic ordering. Mode 2 compares years[a] and years[b]; a negative result puts a first. If two dates match, a - b keeps a predictable index order. Negative years represent BCE. These are representative dates retained from the earlier dataset, not newly verified precise dates.
+Try: press 2 and inspect the top-left and bottom-right records. Press 1 to restore collection order.
+
+STEP 7 — WHAT THE VISUALIZATION DOES AND LOSES
+“The chronological view makes the collection’s time span easier to compare. The color groups show recurring media. But reducing objects to dots loses their images, scale, texture and historical context, so I keep titles and culture information available on hover.”
+Only use a personal claim about fascination or selection if it is true for you. Explain what you selected yourself and where the data came from.
+
+30-SECOND INTRODUCTION
+“My project is called A Collection, Two Stories. It displays 80 museum objects using arrays and a loop. Each dot represents one object, and color indicates a broad medium group. Pressing 2 rearranges the same collection chronologically. Hovering reveals the title, culture and representative date. I simplified my previous version to focus on data, sorting and interaction. Codex assisted with this revision, and I am working through the code step by step.”
+
+SOURCE AND SCOPE
+Collection: Cleveland Museum of Art Open Access, https://www.clevelandart.org/open-access
+data.js retains the original image URLs as record references; this simplified sketch does not load images or play audio. The original source is backed up separately. Do not cite the old visual inspirations as code sources for this new implementation.
+
+REFLECTION IS STILL REQUIRED
+Complete reflection-draft.txt in your own words before submitting. Presentation notes do not replace the assignment’s reflection.

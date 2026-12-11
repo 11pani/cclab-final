@@ -1,0 +1,20 @@
+UNFINISHED REFLECTION — complete in your own words before submission.
+
+1. Personal fascination and collection
+[Explain why you chose this collection and which selection decisions you made yourself. This uses the existing-archive alternative, not a newly recorded seven-day habit.]
+
+2. How to read it
+Each dot represents one of 80 selected museum objects. Pink means textiles, lilac means prints/drawings, and lime means other departments. View 1 retains the earlier selection order. View 2 sorts representative dates from oldest to newest. Hover to read metadata; click to keep a record selected; R clears selection.
+
+3. Process
+The collection records were retained from the earlier Museum project. The revision removes the corridor, image effects and audio to focus on arrays, loops, metadata and sorting. data.js contains the numbered records through their array indexes (record number = index + 1).
+[Add your own sketch, actual changes and what you tested.]
+
+4. Reflection
+[What did you notice about your interest or selection? What does the chronological arrangement reveal? What do the simplified groups and dots hide? Describe something you can now explain or modify yourself.]
+
+5. Sources and assistance
+Collection: Cleveland Museum of Art Open Access, https://www.clevelandart.org/open-access
+Representative dates and other records were retained from the earlier dataset and have not been newly verified as exact dates.
+Codex assisted with the simplified implementation and presentation notes.
+[Describe your own contributions and any additional assistance accurately.]

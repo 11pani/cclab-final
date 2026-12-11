@@ -1,0 +1,56 @@
+PANI PLAY — English presentation notes
+
+Use these notes as prompts. Only claim understanding or authorship you can demonstrate. Explain collaboration, references and AI assistance honestly.
+
+WEBSITE
+“My portfolio is inspired by synthesizers and game consoles. I wanted visitors to select and interact with my projects instead of only looking at thumbnails.”
+HTML defines the page structure. CSS controls the layout, pixel edges, grain and magenta metallic surface. JavaScript handles the project buttons and controls.
+catalog.js stores seven project records in an array. select(i) uses the selected record to update the title and the local iframe address. Each original sketch runs in its own iframe so its global setup() and draw() functions do not conflict with the others. These are local p5.js sketches, not OpenProcessing embeds.
+The first seven plates select assignments. The eighth selects another project at random. CHANCE changes the range of forward jumps; it does not change randomness inside the original artworks. TONE changes the sound-on confirmation pitch. MOTION changes the target frame rate, which is not the same as changing elapsed time. RESET reloads the artwork. PAUSE stops draw(), not every audio event or external resource load.
+Audio is off by default. bridge.js receives same-origin messages from the parent page and manages the sketches’ audio contexts. Some artworks also have their own sound controls.
+
+1 — LOCATING PLACE | SPACE
+“I translated a partner’s written description into a layered ocean scene using shapes and color.”
+setup() creates an 800-by-600 canvas. noLoop() stops continuous redraw because this piece is still. Rectangles and ellipses form the scene; push()/pop() isolate drawing states and transformations. The origin is the upper-left corner: x increases to the right and y increases downward.
+Practice: identify one water rectangle, one sky shape and one transformation in mySketch.js.
+
+2 — FACE GENERATOR
+“I use variables for face proportions and expressions, then generate a new combination when the viewer clicks.”
+newFace() randomizes dimensions and colors. draw() reads those variables to render the face. map() converts mouse coordinates to small eye movements; constrain() keeps them within a limit. B changes the background and Space cycles through mouth types.
+Practice: explain why calling newFace() inside draw() would make the face change continuously.
+
+3 — OCEAN OVER MOON
+“This experimental clock expresses time as a rising and falling tide rather than numbers.”
+millis() provides elapsed milliseconds. clockTime accumulates frame-to-frame differences; modulo wraps time into a 20-second cycle. The first half rises and the second half falls. map() calculates height and lerpColor() blends colors. WEBGL enables the rotated view. Holding the mouse accelerates the clock; Space toggles running.
+Practice: explain the difference between frameCount-based movement and millis()-based time.
+
+4 — EXQUISITE CORPSE
+“This is a collaborative character assembled from three imagined body parts.”
+Separate functions draw the head, torso and lower body. sin(frameCount * ...) creates floating motion. The record’s angle increases each frame and increases faster while the mouse is held. push()/pop() prevent one part’s transformations from affecting the others.
+Credits: Marcel’s Pinky head, Isabella’s QBQ upper body, Wendy’s Jell lower body.
+Practice: find the three drawing functions and the record-angle update.
+
+5 — BENDING WALL ILLUSION
+“The horizontal lines are straight, but alternating, offset tiles make them appear to bend.”
+Nested for loops draw rows and columns. Alternating offsets and contrast create the illusion. Mouse coordinates influence motion and audio parameters. Clicking changes the color mode; M mutes. Native Web Audio oscillators produce tones and gain nodes control amplitude.
+Practice: point out the row loop, column loop and offset calculation. The original reflection contains unfinished editorial prompts; do not present those as a finished personal reflection.
+
+6 — MUSEUM: ORIGINAL VERSION, PENDING SIMPLIFICATION
+The currently saved version uses parallel arrays for titles, dates, cultures and image URLs. A shared index identifies the same object across these arrays. arrange() chooses target positions, and interpolation moves frames toward their targets. Images load on demand from the Cleveland Museum of Art. They require internet and may appear after the rest of the scene.
+This is the complex original version. A simpler revision has been discussed following teacher feedback but has not yet been built. These notes do not replace learning or revising it.
+Collection images are CMA Open Access (CC0). Keep the original inspiration credits.
+
+7 — THE MEMORY THAT REMAINED
+“My fictional narrative game uses different scenes to guide the player through a story about memory, love and rebirth.”
+switch(scene) chooses the current game state. Player, Ghost and MemoryItem classes store object-specific positions and behavior. WASD changes player coordinates. constrain() keeps the player within bounds and dist() detects proximity. collected prevents duplicate collection; found counts memories. preload() loads xiao.png. playXiao() schedules flute notes with Web Audio; melodyBusy prevents overlapping melodies.
+Practice: trace one transition from one scene to the next, and find the condition that collects a memory.
+
+PHOTOS
+Selected JPG, PNG or WebP images can be saved in assets/photos/ and displayed with an img element. src is the file path; alt describes the actual image. Use max-width:100% and height:auto to preserve proportions. Process photos can support the work, but do not replace the runnable sketches. No process photos have been selected yet.
+
+ASSISTANCE
+Codex assisted with the portfolio integration, interface controls and these presentation notes. The seven imported mySketch.js files retain their exported source. That does not establish that the original sketches were made without AI assistance. Describe your own contribution and any assistance accurately.
+
+Official references:
+https://p5js.org/reference/p5/noLoop/
+https://p5js.org/reference/p5/frameRate/
