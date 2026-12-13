@@ -16,7 +16,15 @@
   }));
   frame.addEventListener('load',()=>{if(!dialog.open)return;clearTimeout(loadTimer);status.textContent='Click the game screen to begin · × closes the player';});
   document.querySelector('#game-close').onclick=()=>dialog.close();
-  dialog.addEventListener('close',()=>{clearTimeout(loadTimer);frame.src='about:blank';});
+  const expand=document.querySelector('#game-fullscreen');
+  function expanded(value){dialog.classList.toggle('game-expanded',value);expand.textContent=value?'↙':'↗';expand.setAttribute('aria-label',value?'Exit full screen game':'Full screen game');expand.setAttribute('aria-pressed',String(value));}
+  dialog.addEventListener('close',()=>{clearTimeout(loadTimer);frame.src='about:blank';expanded(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});});
   document.querySelector('#game-restart').onclick=load;
-  document.querySelector('#game-fullscreen').onclick=async()=>{try{await frame.requestFullscreen();}catch{status.textContent='Use the game’s fullscreen control, or Open on itch.io.';}};
+  expand.onclick=async()=>{
+    if(dialog.classList.contains('game-expanded')){expanded(false);if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});return;}
+    expanded(true);
+    try{await document.documentElement.requestFullscreen();}
+    catch{status.textContent='Expanded to window · ↙ restores the player';}
+  };
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&dialog.open)expanded(false);});
 })();
