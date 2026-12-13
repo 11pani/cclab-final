@@ -12,7 +12,7 @@
     if(window.webkitAudioContext)window.webkitAudioContext=ManagedAudio;
   }
   window.addEventListener('message',async event=>{
-    if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='pani-control')return;
+    if(event.origin!==location.origin||(event.source!==parent&&event.source!==window)||event.data?.type!=='pani-control')return;
     const m=event.data;
     if(typeof m.muted==='boolean'){muted=m.muted;for(const c of contexts){try{await(muted?c.suspend():c.resume());}catch{}}}
     if(typeof m.paused==='boolean'&&ready){paused=m.paused;if(paused)window.noLoop?.();else if(originalLoop)window.loop?.();}

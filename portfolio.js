@@ -16,5 +16,6 @@
   window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;if(e.data?.type==='pani-ready'){ready=true;document.querySelector('#screen-status').textContent='CLICK INSIDE TO PLAY';send();}if(e.data?.type==='pani-error'){document.querySelector('#message').textContent='Artwork error: '+e.data.message;}});
   window.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const i=shortcuts.indexOf(e.key.toLowerCase());if(i>=0){e.preventDefault();i===7?random():select(i);}});
   for(const [i,b] of [...keys.children].entries()){b.className='plate';b.innerHTML=`<span class="key-number">${String(i+1).padStart(2,'0')}</span><span class="key-name">${i===7?'RANDOM':projects[i].title}</span><small>${shortcuts[i].toUpperCase()}</small>`;}
+  const expand=document.createElement('button');expand.type='button';expand.textContent='FULL SCREEN ↗';expand.id='expand-artwork';expand.onclick=async()=>{try{await frame.requestFullscreen();}catch{window.open(frame.src,'_blank','noopener');}};document.querySelector('#pause').parentElement.append(expand);
   select(0);
 })();

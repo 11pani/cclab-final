@@ -6,3 +6,6 @@ node_modules/
 .env.*
 !.env.example
 *.log
+
+# Local presentation helper (contains a source snapshot)
+code-review.html

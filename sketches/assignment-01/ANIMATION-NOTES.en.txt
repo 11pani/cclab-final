@@ -1,0 +1,36 @@
+Locating Place | Space — animated portfolio revision
+
+Original still image: translated from a partner's written ocean description.
+Animation additions developed with Codex assistance. The original still is backed up separately.
+
+1. Continuous drawing
+The original noLoop() drew only once. frameRate(30) allows draw() to repeat.
+“I redraw the scene continuously so the objects can change position.”
+
+2. Time
+let t = millis() / 1000;
+millis() gives elapsed milliseconds; division converts to seconds. Because angleMode(DEGREES) is set, sin(t * 42) completes a cycle in 360 / 42 seconds.
+“I use elapsed time to control the animation rather than moving a fixed amount per frame.”
+
+3. Boat movement
+drift = sin(t * 12) * 15 moves the boat left and right by at most 15 pixels.
+bob = sin(t * 42) * 3 moves it up and down by at most 3 pixels.
+The boat and rider share one translate() and rotate() inside push()/pop(), so their parts stay together. The paddle has a smaller nested rotation.
+“Sine gives me smooth repeating movement. The multiplier outside sine sets its range.”
+
+4. Clouds
+Each cloud group gets a small time-based horizontal offset. Its matching highlights receive the same offset so they stay attached. The sky and cliffs remain fixed.
+
+5. Water
+A for loop draws 58 thin highlights. Modulo wraps each highlight across the screen. Its y position determines its length and thickness, suggesting distance. Sine varies its height and brightness.
+“The water lines move at different speeds, and the lines closer to the viewer are larger.”
+
+6. Interaction
+constrain() keeps mouseX between zero and the canvas width. map() converts that position into a breeze factor between 0.6 and 1.6. It affects cloud displacement and ripple speed.
+
+Limit: the console Pause stops draw(), but elapsed time continues. Resuming can jump forward in the scene's cycle. This is a gentle moving scene, not a simulation of water physics.
+
+SECOND VISUAL REVISION
+The flat sky and water bands are replaced with gradients using lerpColor(). drawDawnSky() interpolates a five-color palette and builds a translucent light bloom. drawLayeredOcean() draws 75 curves using beginShape()/vertex(); depth changes their spacing, amplitude and thickness. A seeded set of 210 highlights creates a broken reflection path without random flicker. drawBoardWake() uses modulo to repeat expanding ellipses, fading as they spread. drawDistantBirds() uses a three-vertex wing shape with sine-based flapping. The grain texture is created once in setup() with createGraphics(), then composited with image() each frame.
+Presentation: “I use layers to suggest depth: small distant ripples, larger foreground waves, and a warm reflection path. The same time variable coordinates the board, paddle, clouds and wake.”
+These are added portfolio effects with Codex assistance, beyond the original Week 2 still-image vocabulary.

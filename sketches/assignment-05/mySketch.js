@@ -10,6 +10,7 @@
 //   Mouse position   -> tiles near the mouse jump to a different color
 //   Press M          -> mute / unmute
 
+let paletteMode = 0;
 let tile = 40;          // size of each square tile
 let scroll = 0;         // how far the rows have slid so far
 let psychedelic = true; // boolean: true = swirling noise colors, false = two-tone
@@ -22,8 +23,10 @@ let soundStarted = false;    // has the user clicked yet? (browsers require a cl
 let soundOn = true;          // mute switch
 
 function setup() {
-  createCanvas(600, 600);
-  colorMode(HSB, 360, 100, 100);   // hue, saturation, brightness
+  createCanvas(max(600, windowWidth), max(400, windowHeight));
+  pixelDensity(1);
+  tile = constrain(width / 22, 28, 70);
+  colorMode(HSB, 360, 100, 100, 1);   // hue, saturation, brightness
   noStroke();
 
   // Sound works in every modern browser (Chrome, Safari, Firefox)
@@ -34,21 +37,21 @@ function setup() {
 
 function draw() {
   // The base color cycles through the whole color wheel
-  let baseHue = (frameCount * 0.8) % 360;
+  let baseHue = (285 + millis() * 0.005) % 360;
 
   // Gray background and lines with a tiny tint of the current color
   background(baseHue, 15, 55);
 
   // ---------- 1. MOUSE CONTROLS (map) ----------
-  let speed = map(mouseX, 0, width, -2, 2);    // left = slide left, right = slide right
-  let wobble = map(mouseY, 0, height, 0, 25);  // how much each row waves
+  let speed = map(constrain(mouseX, 0, width), 0, width, -2, 2);    // left = slide left, right = slide right
+  let wobble = map(constrain(mouseY, 0, height), 0, height, 3, 25);  // how much each row waves
 
   scroll = scroll + speed;
   let slide = scroll % (tile * 2);   // the pattern repeats every 2 tiles
 
   // ---------- 2. TILES (nested for loops) ----------
   // Outer loop = each row, inner loop = each tile in that row
-  for (let row = 0; row < 15; row++) {
+  for (let row = 0; row < ceil(height / tile); row++) {
 
     // Wave = a smooth sine wave + a little random Perlin noise
     let wave = sin(row * 0.6 + frameCount * 0.04) * wobble;
@@ -62,7 +65,7 @@ function draw() {
       shift = -slide + wave;
     }
 
-    for (let col = -4; col < 20; col++) {
+    for (let col = -4; col < ceil(width / tile) + 4; col++) {
       let x = col * tile + shift;
       let y = row * tile;
 
@@ -79,20 +82,32 @@ function draw() {
         h = h + 90;
       }
 
-      // IF / ELSE: alternate bright and dark tiles
-      if (col % 2 == 0) {
-        fill(h % 360, 85, 100);          // bright tile
+      // Three palettes keep the illusion structure but change its atmosphere.
+      let proximity = max(0, 1 - d / (tile * 5));
+      let pulse = sin(millis() * 0.0009 + row * 0.13) * 8;
+      let bright = col % 2 === 0;
+      if (paletteMode === 0) {
+        let hue = (285 + noise(col * .09 + 10, row * .09, frameCount * .003) * 80 + proximity * 85) % 360;
+        fill(hue, bright ? 65 : 48, bright ? 80 + pulse : 12 + proximity * 12);
+      } else if (paletteMode === 1) {
+        fill(bright ? 76 + proximity * 25 : 270, bright ? 70 : 55, bright ? 90 : 12);
       } else {
-        fill((h + 180) % 360, 100, 25);  // dark tile, opposite color
+        fill(285 + proximity * 35, 8 + proximity * 18, bright ? 66 + pulse + proximity * 20 : 14);
       }
-      rect(x, y, tile, tile);
+      if (!psychedelic) fill(0, 0, bright ? 90 : 8);
+      rect(x, y, tile + .5, tile);
+      // Narrow upper/lower facets add subtle depth; the mortar stays straight.
+      if (bright) {
+        fill(310, 20, 100, .12);rect(x, y, tile, max(1, tile * .055));
+        fill(270, 50, 0, .2);rect(x, y + tile * .93, tile, tile * .07);
+      }
     }
   }
 
   // ---------- 3. MORTAR LINES (regular for loop) ----------
   // These lines are perfectly straight and horizontal!
-  stroke(baseHue, 15, 55);
-  strokeWeight(4);
+  stroke(285, 14, paletteMode === 2 ? 40 : 28);
+  strokeWeight(2);
   for (let y = 0; y <= height; y += tile) {
     line(0, y, width, y);
   }
@@ -125,7 +140,7 @@ function draw() {
     strokeWeight(3);
     textSize(16);
     textAlign(CENTER);
-    text("Click to start sound", width / 2, 30);
+    // Sound is enabled explicitly by the floating control.
     noStroke();
   }
 }
@@ -157,7 +172,12 @@ function mousePressed() {
 
 // Press M to mute / unmute
 function keyPressed() {
+  if (key === '1' || key === '2' || key === '3') paletteMode = Number(key) - 1;
   if (key == 'm' || key == 'M') {
     soundOn = !soundOn;
   }
+}
+function windowResized() {
+  resizeCanvas(max(600, windowWidth), max(400, windowHeight));
+  tile = constrain(width / 22, 28, 70);
 }

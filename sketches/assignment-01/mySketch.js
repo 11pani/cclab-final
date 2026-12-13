@@ -1,9 +1,13 @@
+let oceanGrain;
+
 // ============================================================
 //  Assignment #1 — Locating Place | Space
 //  Translating a partner's written description of an early
 //  morning ocean into code.
 //
-//  Week 2 vocabulary only: 2D primitives, fill(), stroke(),
+//  Animated portfolio revision with Codex assistance.
+//  Original still preserved separately. Added millis(), sin(), loops and pointer input.
+//  Original vocabulary: 2D primitives, fill(), stroke(),
 //  blendMode(), translate(), rotate(), push(), pop().
 // ============================================================
 
@@ -11,31 +15,33 @@ function setup() {
   createCanvas(800, 600);
   angleMode(DEGREES);   // rotate() takes degrees instead of radians
   noStroke();
-  noLoop();             // a still image, drawn once
+  pixelDensity(1);
+  oceanGrain = createGraphics(800, 600);
+  oceanGrain.pixelDensity(1);
+  oceanGrain.noStroke();
+  randomSeed(81);
+  for (let i = 0; i < 28000; i++) {
+    oceanGrain.fill(random() > 0.5 ? 255 : 0, 16);
+    oceanGrain.rect(random(800), random(600), 1, 1);
+  }
+  frameRate(30);        // redraw continuously for the animated revision
 }
 
 function draw() {
+  // Animation phase is based on elapsed time, not the number of frames.
+  let t = millis() / 1000;
+  let breeze = map(constrain(mouseX, 0, width), 0, width, 0.6, 1.6);
+  let drift = sin(t * 12) * 15;
+  let bob = sin(t * 42) * 3;
+  noStroke();
 
   // ---------- SKY : y = 0 to 300 ----------
   // Cool blue-grey at the top, warming downward through dusty
   // grey and soft purple into peach, then off-white at the
   // horizon. The horizon lands at y = 300, so the canvas is
   // "split in the middle" as the description says.
-  fill(108, 126, 148);  rect(0,   0, 800, 21);
-  fill(118, 132, 152);  rect(0,  20, 800, 21);
-  fill(128, 137, 155);  rect(0,  40, 800, 21);
-  fill(138, 142, 158);  rect(0,  60, 800, 21);
-  fill(148, 146, 160);  rect(0,  80, 800, 21);
-  fill(157, 149, 161);  rect(0, 100, 800, 21);
-  fill(166, 151, 162);  rect(0, 120, 800, 21);
-  fill(175, 153, 163);  rect(0, 140, 800, 21);
-  fill(184, 156, 163);  rect(0, 160, 800, 21);
-  fill(194, 161, 164);  rect(0, 180, 800, 21);
-  fill(204, 169, 165);  rect(0, 200, 800, 21);
-  fill(214, 178, 167);  rect(0, 220, 800, 21);
-  fill(225, 189, 173);  rect(0, 240, 800, 21);
-  fill(236, 208, 190);  rect(0, 260, 800, 21);
-  fill(247, 228, 210);  rect(0, 280, 800, 21);
+  // Smooth dusk-to-peach atmosphere, with a soft bloom above the horizon.
+  drawDawnSky(t);
 
   // ---------- MORNING LIGHT LOW IN THE SKY ----------
   // The description says the sun "hits some faces" of the clouds
@@ -56,7 +62,7 @@ function draw() {
   blendMode(MULTIPLY);
 
   push();
-  translate(140, 50);
+  translate(140 + sin(t * 5) * 20 * breeze, 50);
   rotate(-5);
   fill(186, 196, 212, 70);
   ellipse(0, 0, 210, 30);
@@ -66,7 +72,7 @@ function draw() {
   pop();
 
   push();
-  translate(420, 34);
+  translate(420 + sin(t * 5 + 40) * 15 * breeze, 34);
   rotate(4);
   fill(190, 198, 213, 64);
   ellipse(0, 0, 240, 28);
@@ -76,7 +82,7 @@ function draw() {
   pop();
 
   push();
-  translate(690, 74);
+  translate(690 + sin(t * 5 + 90) * 18 * breeze, 74);
   rotate(-4);
   fill(184, 194, 211, 66);
   ellipse(0, 0, 190, 28);
@@ -85,7 +91,7 @@ function draw() {
   pop();
 
   push();
-  translate(230, 138);
+  translate(230 + sin(t * 4 + 25) * 13 * breeze, 138);
   rotate(-3);
   fill(198, 196, 208, 56);
   ellipse(0, 0, 220, 24);
@@ -95,7 +101,7 @@ function draw() {
   pop();
 
   push();
-  translate(540, 160);
+  translate(540 + sin(t * 4 + 60) * 12 * breeze, 160);
   rotate(3);
   fill(202, 196, 207, 52);
   ellipse(0, 0, 230, 22);
@@ -104,7 +110,7 @@ function draw() {
   pop();
 
   push();
-  translate(300, 228);
+  translate(300 + sin(t * 3 + 30) * 9 * breeze, 228);
   rotate(-2);
   fill(214, 202, 203, 40);
   ellipse(0, 0, 250, 18);
@@ -113,7 +119,7 @@ function draw() {
   pop();
 
   push();
-  translate(646, 250);
+  translate(646 + sin(t * 3 + 80) * 8 * breeze, 250);
   rotate(3);
   fill(216, 204, 203, 34);
   ellipse(0, 0, 200, 16);
@@ -130,7 +136,7 @@ function draw() {
   blendMode(SCREEN);
 
   push();
-  translate(152, 68);
+  translate(152 + sin(t * 5) * 20 * breeze, 68);
   rotate(-5);
   fill(76, 52, 32, 95);
   ellipse(0, 0, 180, 11);
@@ -138,7 +144,7 @@ function draw() {
   pop();
 
   push();
-  translate(242, 152);
+  translate(242 + sin(t * 4 + 25) * 13 * breeze, 152);
   rotate(-3);
   fill(80, 56, 34, 100);
   ellipse(0, 0, 196, 10);
@@ -146,7 +152,7 @@ function draw() {
   pop();
 
   push();
-  translate(414, 24);
+  translate(414 + sin(t * 5 + 40) * 15 * breeze, 24);
   rotate(4);
   fill(56, 54, 56, 75);
   ellipse(0, 0, 200, 10);
@@ -154,7 +160,7 @@ function draw() {
   pop();
 
   push();
-  translate(308, 240);
+  translate(308 + sin(t * 3 + 30) * 9 * breeze, 240);
   rotate(-2);
   fill(84, 58, 34, 85);
   ellipse(0, 0, 220, 8);
@@ -168,21 +174,7 @@ function draw() {
   // darker. So the water starts as darkened off-white and ends
   // as darkened blue-grey — the same color family as the sky,
   // but clearly deeper and cooler.
-  fill(153, 141, 130);  rect(0, 300, 800, 21);
-  fill(138, 122, 111);  rect(0, 320, 800, 21);
-  fill(124, 104,  95);  rect(0, 340, 800, 21);
-  fill(111,  93,  87);  rect(0, 360, 800, 21);
-  fill(100,  83,  81);  rect(0, 380, 800, 21);
-  fill( 90,  75,  76);  rect(0, 400, 800, 21);
-  fill( 81,  69,  72);  rect(0, 420, 800, 21);
-  fill( 74,  64,  68);  rect(0, 440, 800, 21);
-  fill( 66,  60,  65);  rect(0, 460, 800, 21);
-  fill( 60,  57,  62);  rect(0, 480, 800, 21);
-  fill( 55,  54,  59);  rect(0, 500, 800, 21);
-  fill( 49,  50,  56);  rect(0, 520, 800, 21);
-  fill( 44,  47,  53);  rect(0, 540, 800, 21);
-  fill( 38,  43,  49);  rect(0, 560, 800, 21);
-  fill( 33,  39,  46);  rect(0, 580, 800, 21);
+  drawLayeredOcean(t, breeze);
 
   // One thin warm line where the two halves meet
   stroke(238, 216, 196, 190);
@@ -206,6 +198,20 @@ function draw() {
   fill(30, 36, 42, 90);             // short reflection
   ellipse(744, 308, 180, 6);
   ellipse(758, 316, 140, 4);
+
+  // Added animation: small current lines travel sideways and rise/fall gently.
+  // The regular formulas keep the motion stable instead of randomizing every frame.
+  for (let i = 0; i < 58; i++) {
+    let waterY = 312 + (i * 37) % 275;
+    let waterX = ((i * 137 + t * (5 + i % 4) * breeze) % 940) - 70;
+    let perspective = map(waterY, 300, 600, 0.25, 1);
+    let shimmer = 25 + 18 * sin(t * 33 + i * 41);
+    stroke(224, 201, 188, shimmer);
+    strokeWeight(perspective);
+    let waveY = waterY + sin(t * 30 + i * 25) * 2 * perspective;
+    line(waterX, waveY, waterX + (18 + i % 40) * perspective, waveY);
+  }
+  noStroke();
 
   // ---------- REFLECTIONS ON THE WATER ----------
   // "Minimal current," so these are thin slivers, not ovals.
@@ -240,14 +246,17 @@ function draw() {
   arc(590, 520, 250, 16, 10, 170);
   noStroke();
 
+  // A spreading wake connects the board to the moving water.
+  drawBoardWake(206 + drift, 455 + bob, t);
+
   // ---------- MAN ON THE PADDLE BOARD : left side ----------
   // One push() / translate() / rotate() / pop() places the whole
   // figure and tilts board and rider together, so they stay
   // attached. He "drifts," so the paddle is nearly upright with
   // the blade only resting in the water — no stroke in progress.
   push();
-  translate(206, 434);
-  rotate(-3);
+  translate(206 + drift, 434 + bob);
+  rotate(-3 + sin(t * 36) * 1.5);
 
   fill(24, 28, 36, 120);           // shadow under the board
   ellipse(6, 24, 176, 15);
@@ -275,7 +284,7 @@ function draw() {
 
   push();                          // nested push, for the paddle
   translate(12, -40);
-  rotate(9);                       // nearly upright: he is drifting
+  rotate(9 + sin(t * 38) * 11);    // a gentle paddle sway
   stroke(62, 52, 46);
   strokeWeight(4);
   line(0, -22, 0, 58);
@@ -288,7 +297,96 @@ function draw() {
 
   // His reflection: thin, broken, dark — not a mirror
   fill(24, 28, 36, 110);
-  ellipse(200, 458, 112, 4);
-  ellipse(208, 468, 78, 3);
-  ellipse(196, 477, 50, 3);
+  ellipse(200 + drift, 458 + bob, 112 + sin(t * 40) * 12, 4);
+  ellipse(208 + drift, 468 + bob, 78 + sin(t * 40 + 40) * 9, 3);
+  ellipse(196 + drift, 477 + bob, 50 + sin(t * 40 + 80) * 6, 3);
+  drawDistantBirds(t);
+  // A fixed grain layer gives texture without flickering random noise.
+  image(oceanGrain, 0, 0);
+}
+// Atmosphere: interpolate a small palette rather than drawing flat color bands.
+function drawDawnSky(t) {
+  let sky = [color('#343c61'), color('#776c8b'), color('#c799a5'), color('#efbaa2'), color('#ffe2bd')];
+  for (let y = 0; y < 300; y++) {
+    let position = y / 300 * (sky.length - 1);
+    let part = min(floor(position), sky.length - 2);
+    stroke(lerpColor(sky[part], sky[part + 1], position - part));
+    line(0, y, width, y);
+  }
+  noStroke();
+  blendMode(SCREEN);
+  for (let radius = 360; radius > 10; radius -= 8) {
+    fill(110, 58, 34, 1.3);
+    ellipse(325, 295, radius * 2.1, radius * 0.75);
+  }
+  blendMode(BLEND);
+  // Fine drifting haze: individual bands have soft, translucent edges.
+  for (let i = 0; i < 12; i++) {
+    let mistX = 400 + sin(t * 3 + i * 21) * 45;
+    fill(238, 195, 194, 2);
+    ellipse(mistX, 270 + i * 2.4, 830 - i * 15, 15);
+  }
+}
+
+function drawLayeredOcean(t, breeze) {
+  let top = color('#c29d92'), bottom = color('#182436');
+  for (let y = 300; y < height; y++) {
+    let depth = (y - 300) / 300;
+    stroke(lerpColor(top, bottom, pow(depth, 0.7)));
+    line(0, y, width, y);
+  }
+  noFill();
+  // Perspective increases the spacing, width and movement near the viewer.
+  for (let row = 0; row < 75; row++) {
+    let depth = row / 74;
+    let baseY = 302 + pow(depth, 1.8) * 300;
+    strokeWeight(0.5 + depth * 0.9);
+    stroke(190, 179, 195, 8 + depth * 13);
+    beginShape();
+    for (let x = -10; x <= width + 10; x += 10) {
+      let wave = sin(x * (0.7 - depth * 0.3) + t * 18 * breeze + row * 32);
+      let smallerWave = sin(x * 1.2 - t * 12 + row * 17);
+      vertex(x, baseY + wave * (0.4 + depth * 3) + smallerWave * depth);
+    }
+    endShape();
+  }
+  // A broken column of warm light: short marks avoid a solid painted stripe.
+  randomSeed(32);
+  blendMode(SCREEN);
+  noStroke();
+  for (let i = 0; i < 210; i++) {
+    let depth = random();
+    let y = 304 + pow(depth, 1.4) * 290;
+    let spread = 12 + depth * 160;
+    let x = 325 + random(-spread, spread) + sin(t * 22 + i * 31) * (2 + depth * 7);
+    let alpha = (10 + 20 * sin(t * 30 + i * 51)) * (1 - depth * 0.65);
+    fill(210, 138, 91, max(0, alpha));
+    ellipse(x, y + sin(t * 19 + i * 13) * depth * 2, random(3, 22) * (0.2 + depth), 0.5 + depth);
+  }
+  blendMode(BLEND);
+  noStroke();
+}
+
+function drawBoardWake(x, y, t) {
+  noFill();
+  for (let i = 0; i < 7; i++) {
+    let phase = ((t * 0.22 + i / 7) % 1);
+    stroke(221, 205, 191, (1 - phase) * 42);
+    strokeWeight(0.6);
+    ellipse(x + sin(t * 20) * phase * 8, y + phase * 13, 120 + phase * 155, 5 + phase * 21);
+  }
+  noStroke();
+}
+
+function drawDistantBirds(t) {
+  noFill();
+  strokeWeight(1);
+  for (let i = 0; i < 5; i++) {
+    let x = ((t * 6 + i * 26) % 1050) - 120;
+    let y = 169 + i * 7 + sin(t * 14 + i * 60) * 5;
+    let wing = sin(t * 180 + i * 47) * 3;
+    stroke(73, 66, 86, 110);
+    beginShape();vertex(x - 5, y + wing);vertex(x, y);vertex(x + 5, y + wing);endShape();
+  }
+  noStroke();
 }

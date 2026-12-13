@@ -3,9 +3,9 @@ window.COURSEWORK = [
     "assignment": 1,
     "id": 3006726,
     "title": "Locating Place | Space",
-    "description": "An early-morning ocean scene translated from a partner’s written description into shapes and color.",
-    "controls": "Look at the layered sky, water and reflections. This is a still image.",
-    "code": "setup() creates an 800 × 600 canvas. noLoop() draws it once; rectangles, ellipses and transformations build the landscape.",
+    "description": "An animated early-morning ocean translated from a partner’s written description. Clouds drift, water shimmers, and a paddleboard rises and falls with the current.",
+    "controls": "Move the pointer horizontally to vary the breeze and water speed. Watch the clouds, ripples and gently drifting paddleboard. Use the console Pause control to stop the drawing.",
+    "code": "millis() drives elapsed-time animation. sin() adds gentle bobbing and rocking; a loop draws moving water highlights. push()/pop() keep the rider and board moving together. Animated revision developed with Codex assistance.",
     "credits": "Based on a partner’s written description.",
     "photos": [],
     "slug": "assignment-01"
