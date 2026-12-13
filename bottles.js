@@ -31,9 +31,9 @@
   document.querySelectorAll('[data-bottle-close]').forEach(button=>button.onclick=()=>button.closest('dialog').close());
   form.onsubmit=async event=>{
     event.preventDefault();
-    const name=form.elements.name.value.trim().slice(0,40)||'Anonymous';
-    const note=form.elements.message.value.trim();if(!note)return;
-    if(!connected){try{let notes=JSON.parse(localStorage.getItem('pani-local-bottles')||'[]');if(!Array.isArray(notes))notes=[];notes.push({name,message:note});localStorage.setItem('pani-local-bottles',JSON.stringify(notes.slice(-12)));form.reset();compose.close();load();}catch{form.querySelector('.bottle-form-hint').textContent='This browser could not save your bottle. Please try again.';}return;}
+    const name=form.querySelector('[name=name]').value.trim().slice(0,40)||'Anonymous';
+    const note=form.querySelector('textarea').value.trim();if(!note){form.querySelector('.bottle-form-hint').textContent='Write a note before releasing your bottle.';return;}
+    if(!connected){try{let notes=[];try{notes=JSON.parse(localStorage.getItem('pani-local-bottles')||'[]');}catch{}if(!Array.isArray(notes))notes=[];notes.push({name,message:note});localStorage.setItem('pani-local-bottles',JSON.stringify(notes.slice(-12)));form.reset();compose.close();render(notes.slice(-12).reverse());section.scrollIntoView({behavior:'smooth',block:'center'});message('Your bottle is out at sea · saved in this browser.');}catch{form.querySelector('.bottle-form-hint').textContent='Site storage is blocked. Your note is still here; enable storage and try again.';}return;}
     submit.disabled=true;submit.textContent='Releasing…';
     try{const response=await fetch(endpoint,{method:'POST',headers:{...headers,Prefer:'return=minimal'},body:JSON.stringify({name,message:note}),signal:AbortSignal.timeout(12000)});if(!response.ok)throw Error('save');form.reset();compose.close();await load();message('Your bottle is out at sea.');}
     catch{form.querySelector('.bottle-form-hint').textContent='Your note was not saved. Please try again.';}
